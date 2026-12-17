@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fyzika - maturitní procvičování</title>
+  <meta name="theme-color" content="#2f6652">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">F</span>
+      <div>
+        <strong>Fyzika</strong>
+        <span>Maturitní příprava</span>
+      </div>
+    </div>
+
+    <nav class="topic-nav" aria-label="Témata">
+      <button class="topic-button active" data-topic="all">
+        <span>Všechna témata</span>
+        <span class="topic-count" id="allCount">0</span>
+      </button>
+      <div id="topicList"></div>
+    </nav>
+
+    <div class="sidebar-progress">
+      <div class="progress-label">
+        <span>Celkový postup</span>
+        <strong id="overallPercent">0%</strong>
+      </div>
+      <div class="progress-track"><div id="overallBar"></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="topicEyebrow">Celý systém</p>
+        <h1 id="topicTitle">Karty k maturitním otázkám</h1>
+      </div>
+      <div class="top-actions">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Hledat kartičku">
+        </label>
+        <button class="icon-button" id="resetButton" title="Resetovat postup">↺</button>
+      </div>
+    </header>
+
+    <section class="study-toolbar">
+      <div class="mode-switch" aria-label="Režim učení">
+        <button class="mode-button active" data-mode="study">Kartičky</button>
+        <button class="mode-button" data-mode="quiz">Test</button>
+      </div>
+      <div class="session-strip">
+        <div><span>Dnes</span><strong id="todayCount">0</strong></div>
+        <div><span>Cíl</span><strong id="dailyGoal">20</strong></div>
+        <div><span>Řada</span><strong id="streakCount">0 dní</strong></div>
+      </div>
+    </section>
+
+    <section id="studyView" class="view active">
+      <div class="study-layout">
+        <article class="flashcard" id="flashcard" tabindex="0">
+          <div class="swipe-label swipe-learning-label">JEŠTĚ NE</div>
+          <div class="swipe-label swipe-known-label">UMÍM</div>
+          <div class="card-meta">
+            <span id="cardCategory">Teorie</span>
+            <span id="cardNumber">1 / 1</span>
+          </div>
+          <div class="card-content">
+            <p class="card-label" id="cardLabel">Otázka</p>
+            <h2 id="cardText"></h2>
+            <div class="card-answer" id="cardAnswer"></div>
+            <img class="card-photo" id="cardPhoto" alt="Fotka zápisků">
+          </div>
+          <button class="flip-button" id="flipButton">Ukázat odpověď</button>
+        </article>
+
+        <aside class="card-panel">
+          <div class="panel-block">
+            <p>Typ kartičky</p>
+            <div class="filter-pills" id="categoryFilters"></div>
+          </div>
+          <div class="panel-block">
+            <p>Postup</p>
+            <div class="mastery-row"><span>Naučeno</span><strong id="masteredCount">0</strong></div>
+            <div class="mastery-row"><span>Ještě procvičit</span><strong id="learningCount">0</strong></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="keyboard-hint"><span>Mezera otočit</span><span>← → posunout</span><span>1 ještě ne</span><span>2 umím</span></div>
+      <div class="study-controls">
+        <button class="control-button" id="prevButton">←</button>
+        <div class="mastery-buttons">
+          <button class="again-button" id="againButton">Ještě ne</button>
+          <button class="known-button" id="knownButton">Umím</button>
+        </div>
+        <button class="control-button" id="nextButton">→</button>
+      </div>
+    </section>
+
+    <section id="quizView" class="view">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span id="quizProgress">Otázka 1</span>
+          <span id="quizScore">0 bodů</span>
+        </div>
+        <h2 id="quizQuestion"></h2>
+        <div class="quiz-options" id="quizOptions"></div>
+        <button class="next-quiz-button" id="nextQuizButton" disabled>Další otázka</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="cards.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
